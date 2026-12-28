@@ -22,21 +22,24 @@
  */
 int main(int argc, char* argv[]) {
 	/* Variables */
-	const char* argumentLookupTable[] = {
+	const char* argumentLookupTable[4];
+	int STDERR_TTY, i, whitespace;
+
+	strarrcpy(argumentLookupTable, sizeof(argumentLookupTable) / sizeof(argumentLookupTable[0]),
 		/** Printing modifiers */
 		"--no-whitespace",
 		"--only-whitespace",
 		/** Misc */
 		"--help",
 		"--version"
-	};
-	int STDERR_TTY = isatty(STDERR_FILENO);
-	int i = 0;
-	int whitespace = 0;
-
+	);
+	STDERR_TTY = isatty(STDERR_FILENO);
+	whitespace = 0;
 	/* Read arguments */
 	for (i = 1; i < argc; ++i) {
-		int lookup = findIndexOfString(
+		int lookup;
+
+		lookup = findIndexOfString(
 			argumentLookupTable,
 			sizeof(argumentLookupTable) / sizeof(argumentLookupTable[0]),
 			argv[i]

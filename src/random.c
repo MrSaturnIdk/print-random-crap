@@ -14,14 +14,15 @@
  * 1 = Fail
  */
 static int initSeed(void) {
-	time_t now = 0;
+	time_t now;
 #	ifndef _WIN32
 	/* Attempt /dev/urandom read first on Unix */
-	FILE* urandom = NULL;
-	size_t count = 0;
-	unsigned seed = 0;
+	FILE* urandom;
+	size_t count;
+	unsigned seed;
 
 	urandom = fopen("/dev/urandom", "r");
+	count = 0;
 	if (urandom) {
 		count = fread(&seed, sizeof(seed), 1, urandom);
 		fclose(urandom);
@@ -41,12 +42,14 @@ static int initSeed(void) {
 
 /** For use */
 int getRandomInt(int min, int max) {
+	int range, random;
+
 	static int needsInit = 1;
-	int range = 0;
-	int random = 0;
 
 	if (needsInit) {
-		int result = initSeed();
+		int result;
+
+		result = initSeed();
 		if (result) {
 			return -1;
 		}
@@ -58,7 +61,7 @@ int getRandomInt(int min, int max) {
 	return random + min;
 }
 char getRandomAsciiChar(int whitespace) {
-	int character = 0;
+	int character;
 	switch (whitespace) {
 		case 1: {
 			character = getRandomInt(33, 126);
